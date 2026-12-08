@@ -1,0 +1,8 @@
+# Lista das seções que aparecem na página inicial.
+# Para criar uma seção nova, copie um bloco abaixo e troque os textos.
+- id: resumos-de-programas
+  nome: Resumos de Programas
+  icone: "📺"
+  descricao: Fichas com os pontos importantes de matérias de programas informativos (TV, rádio, podcasts), organizadas por editoria e tema.
+  link: /resumos-de-programas/
+  colecao: resumos
