@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.descricao | default: site.description | strip_html | truncate: 160 }}">
+  <link rel="stylesheet" href="{{ '/assets/estilo.css' | relative_url }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📁</text></svg>">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="{{ '/' | relative_url }}">📁 {{ site.title }}</a>
+      <nav>
+        {% for s in site.data.secoes %}
+          <a href="{{ s.link | relative_url }}">{{ s.nome }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {{ content }}
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      {{ site.title }} · Anotações pessoais feitas a partir de reportagens públicas. Confira sempre as fontes originais.
+    </div>
+  </footer>
+</body>
+</html>

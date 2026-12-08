@@ -1,0 +1,57 @@
+---
+layout: default
+title: Resumos de Programas
+---
+{% assign secao = site.data.secoes | where: "id", "resumos-de-programas" | first %}
+{% assign fichas = site.resumos | sort: "data_programa" | reverse %}
+{% assign editorias = site.resumos | map: "editoria" | uniq | sort %}
+
+<p class="trilha"><a href="{{ '/' | relative_url }}">Início</a> › {{ secao.nome }}</p>
+<h1>{{ secao.icone }} {{ secao.nome }}</h1>
+<p>{{ secao.descricao }}</p>
+
+<div class="filtros">
+  <input id="busca" type="search" placeholder="Buscar por título, pessoa, tema ou hashtag…" aria-label="Buscar">
+  <select id="editoria" aria-label="Filtrar por editoria">
+    <option value="">Todas as editorias</option>
+    {% for e in editorias %}<option>{{ e }}</option>{% endfor %}
+  </select>
+</div>
+
+<ul class="lista" id="lista">
+  {% for f in fichas %}
+  <li data-editoria="{{ f.editoria }}"
+      data-texto="{{ f.title }} {{ f.programa }} {{ f.editoria }} {{ f.temas | join: ' ' }} {{ f.pessoas | join: ' ' }} {{ f.hashtags | join: ' ' }} {{ f.descricao }}">
+    <a href="{{ f.url | relative_url }}">{{ f.title }}</a>
+    <div class="meta">
+      {{ f.data_programa | date: "%d/%m/%Y" }} · {{ f.programa }}
+      · <span class="etiqueta editoria">{{ f.editoria }}</span>
+    </div>
+    {% if f.descricao %}<p>{{ f.descricao }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+<p id="vazio" hidden>Nenhuma ficha encontrada.</p>
+
+<script>
+  (function () {
+    var busca = document.getElementById('busca');
+    var editoria = document.getElementById('editoria');
+    var itens = document.querySelectorAll('#lista li');
+    var vazio = document.getElementById('vazio');
+    function semAcento(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+    function filtrar() {
+      var termo = semAcento(busca.value.trim());
+      var ed = editoria.value;
+      var visiveis = 0;
+      itens.forEach(function (li) {
+        var ok = (!ed || li.dataset.editoria === ed) && (!termo || semAcento(li.dataset.texto).indexOf(termo) !== -1);
+        li.hidden = !ok;
+        if (ok) visiveis++;
+      });
+      vazio.hidden = visiveis !== 0;
+    }
+    busca.addEventListener('input', filtrar);
+    editoria.addEventListener('change', filtrar);
+  })();
+</script>

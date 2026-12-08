@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% assign secao = site.data.secoes | where: "id", page.secao | first %}
+<p class="trilha">
+  <a href="{{ '/' | relative_url }}">Início</a> ›
+  <a href="{{ secao.link | relative_url }}">{{ secao.nome }}</a>
+</p>
+
+<article class="ficha">
+  <h1>{{ page.title }}</h1>
+
+  <dl class="dados">
+    {% if page.data_programa %}<div><dt>Data do programa</dt><dd>{{ page.data_programa | date: "%d/%m/%Y" }}</dd></div>{% endif %}
+    {% if page.programa %}<div><dt>Programa</dt><dd>{{ page.programa }}{% if page.emissora %} ({{ page.emissora }}){% endif %}</dd></div>{% endif %}
+    {% if page.formato %}<div><dt>Formato</dt><dd>{{ page.formato }}</dd></div>{% endif %}
+    {% if page.editoria %}<div><dt>Editoria</dt><dd><span class="etiqueta editoria">{{ page.editoria }}</span></dd></div>{% endif %}
+    {% if page.temas %}<div><dt>Temas</dt><dd>{% for t in page.temas %}<span class="etiqueta">{{ t }}</span> {% endfor %}</dd></div>{% endif %}
+    {% if page.pessoas %}<div><dt>Pessoas citadas</dt><dd>{{ page.pessoas | join: ", " }}</dd></div>{% endif %}
+  </dl>
+
+  <div class="conteudo">
+    {{ content }}
+  </div>
+
+</article>
+
+<p><a href="{{ secao.link | relative_url }}">← Voltar para {{ secao.nome }}</a></p>

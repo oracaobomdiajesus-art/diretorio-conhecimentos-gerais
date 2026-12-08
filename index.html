@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<section class="abertura">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }}</p>
+</section>
+
+<h2>Seções</h2>
+<div class="grade">
+  {% for s in site.data.secoes %}
+    {% assign itens = site[s.colecao] %}
+    <a class="cartao" href="{{ s.link | relative_url }}">
+      <span class="icone">{{ s.icone }}</span>
+      <strong>{{ s.nome }}</strong>
+      <span>{{ s.descricao }}</span>
+      <small>{{ itens.size }} {% if itens.size == 1 %}ficha{% else %}fichas{% endif %}</small>
+    </a>
+  {% endfor %}
+</div>

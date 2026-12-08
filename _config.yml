@@ -1,0 +1,26 @@
+# Configurações do site (GitHub Pages monta o site sozinho a partir destes arquivos)
+title: Diretório Conhecimentos Gerais
+description: Biblioteca de anotações de pontos importantes e lembretes sobre assuntos de conhecimentos gerais, de diferentes nichos.
+lang: pt-BR
+baseurl: "/diretorio-conhecimentos-gerais"
+url: "https://oracaobomdiajesus-art.github.io"
+
+markdown: kramdown
+
+# Cada seção do diretório é uma "coleção": uma pasta com um arquivo por ficha.
+collections:
+  resumos:
+    output: true
+    permalink: /resumos-de-programas/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: resumos
+    values:
+      layout: ficha
+      secao: resumos-de-programas
+
+exclude:
+  - README.md
+  - LICENSE
