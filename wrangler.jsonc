@@ -1,0 +1,13 @@
+// Configuração para publicar no Cloudflare Workers.
+// O Cloudflare monta o site (Jekyll) e publica a pasta _site.
+{
+  "name": "diretorio-conhecimentos-gerais",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "bundle exec jekyll build"
+  },
+  "assets": {
+    "directory": "./_site",
+    "not_found_handling": "404-page"
+  }
+}

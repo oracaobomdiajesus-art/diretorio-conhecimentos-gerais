@@ -1,9 +1,9 @@
-# Configurações do site (GitHub Pages monta o site sozinho a partir destes arquivos)
+# Configurações do site (o Cloudflare monta o site sozinho a partir destes arquivos)
 title: Diretório Conhecimentos Gerais
 description: Biblioteca de anotações de pontos importantes e lembretes sobre assuntos de conhecimentos gerais, de diferentes nichos.
 lang: pt-BR
-baseurl: "/diretorio-conhecimentos-gerais"
-url: "https://oracaobomdiajesus-art.github.io"
+baseurl: ""
+url: ""
 
 markdown: kramdown
 
@@ -24,3 +24,8 @@ defaults:
 exclude:
   - README.md
   - LICENSE
+  - wrangler.jsonc
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

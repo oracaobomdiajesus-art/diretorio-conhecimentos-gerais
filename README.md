@@ -2,20 +2,14 @@
 
 Biblioteca de anotações de pontos importantes e lembretes sobre assuntos de conhecimentos gerais, de diferentes nichos.
 
-Endereço do site (depois de publicado): https://oracaobomdiajesus-art.github.io/diretorio-conhecimentos-gerais/
 
 ## Seções
 
 - **Resumos de Programas** 📺: fichas de matérias de programas informativos, organizadas por editoria e tema. Os arquivos ficam na pasta `_resumos`.
 
-## Como publicar o site (só uma vez)
+## Como o site é publicado
 
-1. Abra https://github.com/oracaobomdiajesus-art/diretorio-conhecimentos-gerais/settings/pages
-2. Em **Source**, escolha **Deploy from a branch**.
-3. Em **Branch**, escolha **main** e a pasta **/ (root)**. Clique em **Save**.
-4. Espere 1 ou 2 minutos e abra https://oracaobomdiajesus-art.github.io/diretorio-conhecimentos-gerais/
-
-Depois disso, toda mudança salva na branch `main` atualiza o site sozinha em poucos minutos.
+O site fica no Cloudflare Workers, ligado a este repositório. Toda mudança salva na branch `main` faz o Cloudflare montar e publicar o site sozinho em poucos minutos (configuração no arquivo `wrangler.jsonc`).
 
 ## Como adicionar uma ficha nova
 
@@ -37,7 +31,7 @@ Se preferir, peça ao Claude no projeto: ele faz esses passos e abre um pedido d
 
 ## Como o site funciona
 
-É um site estático simples, montado pelo próprio GitHub Pages (Jekyll), sem nada para instalar. Os arquivos principais:
+É um site estático simples, montado com Jekyll pelo Cloudflare, sem nada para instalar. Os arquivos principais:
 
 - `index.html`: página inicial com as seções.
 - `resumos-de-programas/index.html`: lista de fichas com busca e filtro por editoria.
